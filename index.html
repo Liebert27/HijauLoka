@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="https://openlayers.org/favicon.ico"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebGIS Ruang Terbuka Hijau (RTH) Kota Pekanbaru</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- Navbar Navigasi -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+      <div class="container-fluid px-4">
+        <a class="navbar-brand fw-bold" href="#" id="brand-home">
+          🌿 WebGIS RTH Pekanbaru
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto gap-2">
+            <li class="nav-item">
+              <button class="btn btn-light btn-sm fw-semibold" id="nav-home">
+                Beranda (Profil)
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="btn btn-outline-light btn-sm fw-semibold" id="nav-map">
+                Buka Peta Interaktif
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ================= HALAMAN HOME (PROFIL WEB) ================= -->
+    <main id="home-page" class="home-wrapper">
+      <!-- Hero Section -->
+      <section class="hero-section text-white py-5">
+        <div class="container py-4">
+          <div class="row align-items-center">
+            <div class="col-lg-8">
+              <span class="badge bg-light text-success mb-3 px-3 py-2">
+                Sistem Informasi Geografis — Studi Kasus RTH
+              </span>
+              <h1 class="display-5 fw-bold mb-3">
+                Pemetaan &amp; Analisis Jangkauan Ruang Terbuka Hijau (RTH)
+              </h1>
+              <p class="lead mb-4">
+                Platform WebGIS berbasis OpenLayers untuk memetakan sebaran
+                vegetasi pohon, menganalisis cakupan layanan RTH menggunakan
+                metode <strong>Buffer &amp; Overlay</strong>, serta
+                mengidentifikasi wilayah <strong>Blank Spot</strong> sebagai
+                rekomendasi prioritas penanaman baru di Kota Pekanbaru.
+              </p>
+              <button
+                class="btn btn-light btn-lg text-success fw-bold px-4 shadow"
+                id="btn-buka-peta"
+              >
+                Jelajahi Peta Interaktif →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ringkasan Statistik Otomatis dari DataRTH.json & PohonRTH.json -->
+      <section class="container my-5">
+        <h4 class="fw-bold text-success mb-3">Ringkasan Hasil Analisis Spasial</h4>
+        <div class="row g-3">
+          <div class="col-md-3 col-sm-6">
+            <div class="card stat-card border-success h-100 shadow-sm">
+              <div class="card-body">
+                <div class="text-muted small">Area Terjangkau RTH</div>
+                <h3 class="fw-bold text-success mt-1" id="stat-terjangkau">Memuat...</h3>
+                <div class="small text-secondary" id="stat-terjangkau-persen">-</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="card stat-card border-danger h-100 shadow-sm">
+              <div class="card-body">
+                <div class="text-muted small">Prioritas Penanaman (Blank Spot)</div>
+                <h3 class="fw-bold text-danger mt-1" id="stat-blankspot">Memuat...</h3>
+                <div class="small text-secondary" id="stat-blankspot-persen">-</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="card stat-card border-primary h-100 shadow-sm">
+              <div class="card-body">
+                <div class="text-muted small">Total Zona Teranalisis</div>
+                <h3 class="fw-bold text-primary mt-1" id="stat-zona">Memuat...</h3>
+                <div class="small text-secondary">Poligon Kelurahan (Union)</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="card stat-card border-warning h-100 shadow-sm">
+              <div class="card-body">
+                <div class="text-muted small">Titik Vegetasi Survei</div>
+                <h3 class="fw-bold text-dark mt-1" id="stat-pohon">Memuat...</h3>
+                <div class="small text-secondary">Data Survei Lapangan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Profil Metode & Layer Data -->
+      <section class="container pb-5">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="card h-100 shadow-sm border-0 bg-light">
+              <div class="card-body p-4">
+                <h5 class="fw-bold text-success mb-3">Metode Analisis Spasial</h5>
+                <ul class="mb-0 text-secondary">
+                  <li class="mb-2">
+                    <strong>Buffer Analysis:</strong> Menentukan radius jangkauan
+                    layanan dari titik vegetasi RTH hasil survei dalam proyeksi
+                    UTM Zone 47N.
+                  </li>
+                  <li class="mb-2">
+                    <strong>Overlay (Clip &amp; Union):</strong> Memisahkan area
+                    yang sudah <em>Terjangkau RTH</em> dan area
+                    <em>Prioritas Penanaman (Blank Spot)</em> pada tiap
+                    kelurahan.
+                  </li>
+                  <li>
+                    <strong>Density Analysis (Heatmap):</strong> Memvisualisasikan
+                    tingkat kepadatan sebaran titik vegetasi secara langsung di
+                    peta.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card h-100 shadow-sm border-0 bg-light">
+              <div class="card-body p-4">
+                <h5 class="fw-bold text-success mb-3">Layer Data Spasial</h5>
+                <ul class="mb-0 text-secondary">
+                  <li class="mb-2">
+                    <strong>Layer Analisis Zona RTH (Polygon):</strong> Hasil
+                    klasifikasi kelurahan &amp; perhitungan luas (Ha).
+                  </li>
+                  <li class="mb-2">
+                    <strong>Layer Titik Pohon RTH (Point):</strong> Lokasi
+                    vegetasi survei beserta atribut kondisi dan kenyamanan.
+                  </li>
+                  <li class="mb-2">
+                    <strong>Layer Heatmap Kepadatan (Density):</strong> Sebaran
+                    kerapatan vegetasi RTH.
+                  </li>
+                  <li>
+                    <strong>Layer Pendukung (Polyline &amp; Polygon):</strong>
+                    Jalur Pedestrian dan Area Taman (siap diisi data survei).
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= HALAMAN PETA WEBGIS ================= -->
+    <section id="map-page" class="map-wrapper d-none">
+      <div id="map" class="map"></div>
+
+      <!-- Popup Informasi Fitur -->
+      <div id="popup" class="ol-popup">
+        <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+        <div id="popup-content"></div>
+      </div>
+
+      <!-- Panel Kontrol Layer & Filter (Checkbox + Listbox) -->
+      <div class="overlay-container">
+        <h6 class="fw-bold text-success border-bottom pb-2 mb-2">
+          Kontrol Layer &amp; Filter
+        </h6>
+
+        <!-- Basemap Switcher -->
+        <div class="mb-2">
+          <label class="form-label small fw-bold mb-1" for="basemap-select">
+            Basemap:
+          </label>
+          <select id="basemap-select" class="form-select form-select-sm">
+            <option value="osm" selected>OpenStreetMap</option>
+            <option value="satellite">Satelit (Esri World Imagery)</option>
+          </select>
+        </div>
+
+        <!-- Checkbox Layer Utama -->
+        <div class="small fw-bold text-muted mt-2 mb-1">Layer Data:</div>
+        <label class="form-check-label small">
+          <input type="checkbox" class="form-check-input me-1" id="chk-analisis" checked />
+          Zona Analisis RTH (Polygon)
+        </label>
+        <label class="form-check-label small">
+          <input type="checkbox" class="form-check-input me-1" id="chk-pohon" checked />
+          Titik Persebaran Pohon (Point)
+        </label>
+        <label class="form-check-label small">
+          <input type="checkbox" class="form-check-input me-1" id="chk-heatmap" />
+          Heatmap Kepadatan Pohon (Density)
+        </label>
+        <label class="form-check-label small">
+          <input type="checkbox" class="form-check-input me-1" id="chk-pedestrian" checked />
+          Jalur Pedestrian (Polyline)
+        </label>
+        <label class="form-check-label small">
+          <input type="checkbox" class="form-check-input me-1" id="chk-taman" checked />
+          Area Taman (Polygon)
+        </label>
+
+        <hr class="my-2" />
+
+        <!-- Filter Checkbox Status Analisis -->
+        <div class="small fw-bold text-muted mb-1">Filter Status Analisis:</div>
+        <label class="form-check-label small">
+          <input
+            type="checkbox"
+            class="form-check-input me-1 filter-status"
+            value="Terjangkau RTH"
+            checked
+          />
+          <span class="dot-legend bg-terjangkau"></span> Terjangkau RTH
+        </label>
+        <label class="form-check-label small">
+          <input
+            type="checkbox"
+            class="form-check-input me-1 filter-status"
+            value="Prioritas Penanaman (Blank Spot)"
+            checked
+          />
+          <span class="dot-legend bg-blankspot"></span> Prioritas Penanaman
+        </label>
+
+        <!-- Filter Listbox Kecamatan -->
+        <div class="mt-2">
+          <label class="form-label small fw-bold mb-1" for="filter-kecamatan">
+            Filter Kecamatan (Listbox):
+          </label>
+          <select id="filter-kecamatan" class="form-select form-select-sm">
+            <option value="ALL">Semua Kecamatan</option>
+          </select>
+        </div>
+
+        <!-- Filter Listbox Kondisi Pohon -->
+        <div class="mt-2">
+          <label class="form-label small fw-bold mb-1" for="filter-kondisi">
+            Filter Kondisi Pohon:
+          </label>
+          <select id="filter-kondisi" class="form-select form-select-sm">
+            <option value="ALL">Semua Kondisi</option>
+          </select>
+        </div>
+
+        <hr class="my-2" />
+
+        <!-- Hover Info Cepat -->
+        <div class="small fw-bold text-muted">Info Hover:</div>
+        <div id="info" class="small text-dark mt-1">Arahkan kursor ke peta</div>
+      </div>
+
+      <!-- Legenda Peta -->
+      <div class="legend-box">
+        <div class="fw-bold small mb-1">Legenda Visualisasi</div>
+        <div class="small">
+          <span class="dot-legend bg-terjangkau"></span> Terjangkau RTH (Buffer)
+        </div>
+        <div class="small">
+          <span class="dot-legend bg-blankspot"></span> Blank Spot (Prioritas)
+        </div>
+        <div class="small">
+          <span class="dot-legend bg-pohon-baik"></span> Pohon (Rindang/Baik)
+        </div>
+        <div class="small">
+          <span class="dot-legend bg-pohon-mati"></span> Pohon (Tidak Rindang/Kurang)
+        </div>
+      </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
