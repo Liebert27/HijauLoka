@@ -1,0 +1,1145 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 1,
+      "properties": {
+        "Kode": "RTH-01",
+        "Nama_Objek": "Akasia Daun Lebar",
+        "Nama_Pohon": "Akasia Daun Lebar",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Pohon Akasia (Acacia mangium)",
+        "Kondisi": "Baik",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Rindang",
+        "Skor_Kualitas": 85,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Rumbai",
+        "Kelurahan": "Kel. Umban Sari",
+        "Latitude": 0.572518,
+        "Longitude": 101.424242,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4242419,
+          0.5725176
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 2,
+      "properties": {
+        "Kode": "RTH-02",
+        "Nama_Objek": "Rumpun Bambu & Bangku Teduh",
+        "Nama_Pohon": "Rumpun Bambu & Bangku Teduh",
+        "Kategori": "Fasilitas & Vegetasi RTH",
+        "Jenis": "Bambu Petung + Bangku Taman",
+        "Kondisi": "Baik",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Sangat Nyaman",
+        "Vegetasi": "Sangat Rindang",
+        "Skor_Kualitas": 91,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Rumbai",
+        "Kelurahan": "Kel. Umban Sari",
+        "Latitude": 0.57335,
+        "Longitude": 101.426151,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4261514,
+          0.57335
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3,
+      "properties": {
+        "Kode": "RTH-03",
+        "Nama_Objek": "Ketapang Kencana Koridor",
+        "Nama_Pohon": "Ketapang Kencana Koridor",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Pohon Ketapang (Terminalia mantaly)",
+        "Kondisi": "Cukup Terawat",
+        "Kebersihan": "Cukup Bersih",
+        "Keamanan": "Cukup Aman",
+        "Kenyamanan": "Cukup",
+        "Vegetasi": "Sedang",
+        "Skor_Kualitas": 65,
+        "Kelas_Kualitas": "Sedang",
+        "Kecamatan": "Kec. Rumbai",
+        "Kelurahan": "Kel. Umban Sari",
+        "Latitude": 0.571161,
+        "Longitude": 101.425858,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4258578,
+          0.5711608
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4,
+      "properties": {
+        "Kode": "RTH-04",
+        "Nama_Objek": "Mahoni Daun Kecil",
+        "Nama_Pohon": "Mahoni Daun Kecil",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Pohon Mahoni (Swietenia mahagoni)",
+        "Kondisi": "Baik",
+        "Kebersihan": "Cukup Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Rindang",
+        "Skor_Kualitas": 82,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Rumbai",
+        "Kelurahan": "Kel. Umban Sari",
+        "Latitude": 0.571021,
+        "Longitude": 101.42586,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4258599,
+          0.5710205
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5,
+      "properties": {
+        "Kode": "RTH-05",
+        "Nama_Objek": "Mangga Peneduh Halaman",
+        "Nama_Pohon": "Mangga Peneduh Halaman",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Pohon Mangga (Mangifera indica)",
+        "Kondisi": "Cukup Terawat",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Rindang",
+        "Skor_Kualitas": 80,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Rumbai",
+        "Kelurahan": "Kel. Umban Sari",
+        "Latitude": 0.57189,
+        "Longitude": 101.425199,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4251992,
+          0.5718903
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6,
+      "properties": {
+        "Kode": "RTH-06",
+        "Nama_Objek": "Bambu Kuning Lanskap",
+        "Nama_Pohon": "Bambu Kuning Lanskap",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Bambu Kuning (Bambusa vulgaris)",
+        "Kondisi": "Baik",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Cukup Aman",
+        "Kenyamanan": "Sangat Nyaman",
+        "Vegetasi": "Sangat Rindang",
+        "Skor_Kualitas": 88,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Tampan",
+        "Kelurahan": "Kel. Tuah Karya",
+        "Latitude": 0.444952,
+        "Longitude": 101.381922,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.3819217,
+          0.4449524
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7,
+      "properties": {
+        "Kode": "RTH-07",
+        "Nama_Objek": "Jambu Air & Lampu Taman",
+        "Nama_Pohon": "Jambu Air & Lampu Taman",
+        "Kategori": "Fasilitas & Vegetasi RTH",
+        "Jenis": "Pohon Jambu + Lampu Taman",
+        "Kondisi": "Baik",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Sangat Nyaman",
+        "Vegetasi": "Sangat Rindang",
+        "Skor_Kualitas": 91,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Marpoyan Damai",
+        "Kelurahan": "Kel. Sidomulyo Timur",
+        "Latitude": 0.451266,
+        "Longitude": 101.420446,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4204462,
+          0.4512656
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 8,
+      "properties": {
+        "Kode": "RTH-08",
+        "Nama_Objek": "Karet Peneduh Tepian",
+        "Nama_Pohon": "Karet Peneduh Tepian",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Pohon Karet (Hevea brasiliensis)",
+        "Kondisi": "Cukup Terawat",
+        "Kebersihan": "Cukup Bersih",
+        "Keamanan": "Cukup Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Rindang",
+        "Skor_Kualitas": 73,
+        "Kelas_Kualitas": "Sedang",
+        "Kecamatan": "Kec. Tenayan Raya",
+        "Kelurahan": "Kel. Kulim",
+        "Latitude": 0.467694,
+        "Longitude": 101.504256,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.5042562,
+          0.4676943
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 9,
+      "properties": {
+        "Kode": "RTH-09",
+        "Nama_Objek": "Kelapa Gading Lanskap",
+        "Nama_Pohon": "Kelapa Gading Lanskap",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Kelapa Gading (Cocos nucifera)",
+        "Kondisi": "Baik",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Cukup Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Rindang",
+        "Skor_Kualitas": 82,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Tenayan Raya",
+        "Kelurahan": "Kel. Kulim",
+        "Latitude": 0.465138,
+        "Longitude": 101.504713,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.5047127,
+          0.4651378
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 10,
+      "properties": {
+        "Kode": "RTH-10",
+        "Nama_Objek": "Trembesi Mati (Rawan Tumbang)",
+        "Nama_Pohon": "Trembesi Mati (Rawan Tumbang)",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Batang Pohon Kering (Perlu Tebang Ganti)",
+        "Kondisi": "Rusak / Mati",
+        "Kebersihan": "Kotor",
+        "Keamanan": "Rawan",
+        "Kenyamanan": "Tidak Nyaman",
+        "Vegetasi": "Tidak Rindang",
+        "Skor_Kualitas": 28,
+        "Kelas_Kualitas": "Buruk",
+        "Kecamatan": "Kec. Tampan",
+        "Kelurahan": "Kel. Tuah Karya",
+        "Latitude": 0.443549,
+        "Longitude": 101.376093,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.376093,
+          0.4435486
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 11,
+      "properties": {
+        "Kode": "RTH-11",
+        "Nama_Objek": "Matoa Peneduh Utama",
+        "Nama_Pohon": "Matoa Peneduh Utama",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Pohon Matoa (Pometia pinnata)",
+        "Kondisi": "Baik",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Sangat Nyaman",
+        "Vegetasi": "Sangat Rindang",
+        "Skor_Kualitas": 91,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Tampan",
+        "Kelurahan": "Kel. Tuah Karya",
+        "Latitude": 0.44634,
+        "Longitude": 101.377878,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.3778783,
+          0.4463398
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 12,
+      "properties": {
+        "Kode": "RTH-12",
+        "Nama_Objek": "Nangka RTH Permukiman",
+        "Nama_Pohon": "Nangka RTH Permukiman",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Pohon Nangka (Artocarpus heterophyllus)",
+        "Kondisi": "Cukup Terawat",
+        "Kebersihan": "Cukup Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Rindang",
+        "Skor_Kualitas": 76,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Tampan",
+        "Kelurahan": "Kel. Tuah Karya",
+        "Latitude": 0.442061,
+        "Longitude": 101.376014,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.3760136,
+          0.4420608
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 13,
+      "properties": {
+        "Kode": "RTH-13",
+        "Nama_Objek": "Lamtoro (Petai Cina)",
+        "Nama_Pohon": "Lamtoro (Petai Cina)",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Pohon Lamtoro (Leucaena leucocephala)",
+        "Kondisi": "Cukup Terawat",
+        "Kebersihan": "Cukup Bersih",
+        "Keamanan": "Cukup Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Sangat Rindang",
+        "Skor_Kualitas": 76,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Tampan",
+        "Kelurahan": "Kel. Tuah Karya",
+        "Latitude": 0.439735,
+        "Longitude": 101.375993,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.3759926,
+          0.439735
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14,
+      "properties": {
+        "Kode": "RTH-14",
+        "Nama_Objek": "Glodokan Tiang & Tempat Sampah",
+        "Nama_Pohon": "Glodokan Tiang & Tempat Sampah",
+        "Kategori": "Fasilitas & Vegetasi RTH",
+        "Jenis": "Glodokan Tiang + Tempat Sampah Pilah",
+        "Kondisi": "Cukup Terawat",
+        "Kebersihan": "Cukup Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Cukup",
+        "Vegetasi": "Sedang",
+        "Skor_Kualitas": 69,
+        "Kelas_Kualitas": "Sedang",
+        "Kecamatan": "Kec. Rumbai",
+        "Kelurahan": "Kel. Umban Sari",
+        "Latitude": 0.56978,
+        "Longitude": 101.424556,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4245558,
+          0.5697796
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 15,
+      "properties": {
+        "Kode": "RTH-15",
+        "Nama_Objek": "Tanjung Peneduh Jalan",
+        "Nama_Pohon": "Tanjung Peneduh Jalan",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Pohon Tanjung (Mimusops elengi)",
+        "Kondisi": "Baik",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Rindang",
+        "Skor_Kualitas": 85,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Marpoyan Damai",
+        "Kelurahan": "Kel. Sidomulyo Timur",
+        "Latitude": 0.477251,
+        "Longitude": 101.451823,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4518231,
+          0.4772513
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 16,
+      "properties": {
+        "Kode": "RTH-16",
+        "Nama_Objek": "Trembesi Kanopi Lebar",
+        "Nama_Pohon": "Trembesi Kanopi Lebar",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Pohon Trembesi (Samanea saman)",
+        "Kondisi": "Baik",
+        "Kebersihan": "Cukup Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Sangat Nyaman",
+        "Vegetasi": "Sangat Rindang",
+        "Skor_Kualitas": 88,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Marpoyan Damai",
+        "Kelurahan": "Kel. Maharatu",
+        "Latitude": 0.447454,
+        "Longitude": 101.430431,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4304313,
+          0.4474539
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 17,
+      "properties": {
+        "Kode": "RTH-17",
+        "Nama_Objek": "Angsana & Papan Informasi RTH",
+        "Nama_Pohon": "Angsana & Papan Informasi RTH",
+        "Kategori": "Fasilitas & Vegetasi RTH",
+        "Jenis": "Pohon Angsana + Papan Edukasi RTH",
+        "Kondisi": "Baik",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Sangat Nyaman",
+        "Vegetasi": "Sangat Rindang",
+        "Skor_Kualitas": 91,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Tampan",
+        "Kelurahan": "Kel. Sidomulyo Barat",
+        "Latitude": 0.448165,
+        "Longitude": 101.416312,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4163117,
+          0.4481646
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18,
+      "properties": {
+        "Kode": "RTH-18",
+        "Nama_Objek": "Beringin Peneduh Sudut",
+        "Nama_Pohon": "Beringin Peneduh Sudut",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Pohon Beringin (Ficus benjamina)",
+        "Kondisi": "Baik",
+        "Kebersihan": "Cukup Bersih",
+        "Keamanan": "Cukup Aman",
+        "Kenyamanan": "Sangat Nyaman",
+        "Vegetasi": "Sangat Rindang",
+        "Skor_Kualitas": 84,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Tampan",
+        "Kelurahan": "Kel. Tuah Karya",
+        "Latitude": 0.446644,
+        "Longitude": 101.376647,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.3766467,
+          0.4466438
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19,
+      "properties": {
+        "Kode": "RTH-19",
+        "Nama_Objek": "Gazebo Kayu & Pohon Pulai",
+        "Nama_Pohon": "Gazebo Kayu & Pohon Pulai",
+        "Kategori": "Fasilitas & Vegetasi RTH",
+        "Jenis": "Gazebo Istirahat + Pohon Pulai",
+        "Kondisi": "Baik",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Sangat Nyaman",
+        "Vegetasi": "Sangat Rindang",
+        "Skor_Kualitas": 91,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Rumbai",
+        "Kelurahan": "Kel. Umban Sari",
+        "Latitude": 0.581065,
+        "Longitude": 101.427683,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4276834,
+          0.5810646
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20,
+      "properties": {
+        "Kode": "RTH-20",
+        "Nama_Objek": "Kiara Payung Kampus",
+        "Nama_Pohon": "Kiara Payung Kampus",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Kiara Payung (Filicium decipiens)",
+        "Kondisi": "Baik",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Sangat Nyaman",
+        "Vegetasi": "Sangat Rindang",
+        "Skor_Kualitas": 91,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Rumbai",
+        "Kelurahan": "Kel. Umban Sari",
+        "Latitude": 0.580228,
+        "Longitude": 101.424148,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4241479,
+          0.5802278
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21,
+      "properties": {
+        "Kode": "RTH-21",
+        "Nama_Objek": "Tabebuya Kuning Tepian",
+        "Nama_Pohon": "Tabebuya Kuning Tepian",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Pohon Tabebuya (Handroanthus chrysotrichus)",
+        "Kondisi": "Baik",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Rindang",
+        "Skor_Kualitas": 85,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Rumbai",
+        "Kelurahan": "Kel. Umban Sari",
+        "Latitude": 0.571449,
+        "Longitude": 101.423649,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4236494,
+          0.5714492
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 22,
+      "properties": {
+        "Kode": "RTH-22",
+        "Nama_Objek": "Bungur Besar & Bangku Taman",
+        "Nama_Pohon": "Bungur Besar & Bangku Taman",
+        "Kategori": "Fasilitas & Vegetasi RTH",
+        "Jenis": "Pohon Bungur + Bangku Beton",
+        "Kondisi": "Baik",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Sangat Nyaman",
+        "Vegetasi": "Sangat Rindang",
+        "Skor_Kualitas": 91,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Rumbai",
+        "Kelurahan": "Kel. Umban Sari",
+        "Latitude": 0.577684,
+        "Longitude": 101.428042,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4280415,
+          0.5776842
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 23,
+      "properties": {
+        "Kode": "RTH-23",
+        "Nama_Objek": "Palem Raja Median Jalan",
+        "Nama_Pohon": "Palem Raja Median Jalan",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Palem Raja (Roystonea regia)",
+        "Kondisi": "Kurang Terawat",
+        "Kebersihan": "Cukup Bersih",
+        "Keamanan": "Cukup Aman",
+        "Kenyamanan": "Cukup",
+        "Vegetasi": "Sedang",
+        "Skor_Kualitas": 60,
+        "Kelas_Kualitas": "Sedang",
+        "Kecamatan": "Kec. Marpoyan Damai",
+        "Kelurahan": "Kel. Wojorejo",
+        "Latitude": 0.503897,
+        "Longitude": 101.448483,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4484831,
+          0.5038975
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 24,
+      "properties": {
+        "Kode": "RTH-24",
+        "Nama_Objek": "Tanjung & Lampu Koridor Kota",
+        "Nama_Pohon": "Tanjung & Lampu Koridor Kota",
+        "Kategori": "Fasilitas & Vegetasi RTH",
+        "Jenis": "Pohon Tanjung + Lampu Pedestrian",
+        "Kondisi": "Baik",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Rindang",
+        "Skor_Kualitas": 85,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Pekanbaru",
+        "Kelurahan": "Kel. Simp. Empat",
+        "Latitude": 0.51451,
+        "Longitude": 101.451328,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.451328,
+          0.5145098
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 25,
+      "properties": {
+        "Kode": "RTH-25",
+        "Nama_Objek": "Mahoni Tua Simpang Empat",
+        "Nama_Pohon": "Mahoni Tua Simpang Empat",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Pohon Mahoni (Swietenia macrophylla)",
+        "Kondisi": "Baik",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Cukup Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Rindang",
+        "Skor_Kualitas": 82,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Pekanbaru",
+        "Kelurahan": "Kel. Simp. Empat",
+        "Latitude": 0.512918,
+        "Longitude": 101.452052,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4520517,
+          0.5129182
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 26,
+      "properties": {
+        "Kode": "RTH-26",
+        "Nama_Objek": "Ketapang Kencana Taman Kota",
+        "Nama_Pohon": "Ketapang Kencana Taman Kota",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Ketapang Kencana (Terminalia mantaly)",
+        "Kondisi": "Baik",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Rindang",
+        "Skor_Kualitas": 85,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Pekanbaru",
+        "Kelurahan": "Kel. Simp. Empat",
+        "Latitude": 0.512324,
+        "Longitude": 101.450033,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4500334,
+          0.5123235
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 27,
+      "properties": {
+        "Kode": "RTH-27",
+        "Nama_Objek": "Angsana Peneduh Drainase",
+        "Nama_Pohon": "Angsana Peneduh Drainase",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Pohon Angsana (Pterocarpus indicus)",
+        "Kondisi": "Cukup Terawat",
+        "Kebersihan": "Cukup Bersih",
+        "Keamanan": "Cukup Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Rindang",
+        "Skor_Kualitas": 73,
+        "Kelas_Kualitas": "Sedang",
+        "Kecamatan": "Kec. Marpoyan Damai",
+        "Kelurahan": "Kel. Wojorejo",
+        "Latitude": 0.505408,
+        "Longitude": 101.448627,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4486274,
+          0.5054075
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 28,
+      "properties": {
+        "Kode": "RTH-28",
+        "Nama_Objek": "Flamboyan Tepi Jalan (Minim Naungan)",
+        "Nama_Pohon": "Flamboyan Tepi Jalan (Minim Naungan)",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Pohon Flamboyan (Delonix regia)",
+        "Kondisi": "Kurang Terawat",
+        "Kebersihan": "Kotor",
+        "Keamanan": "Rawan",
+        "Kenyamanan": "Tidak Nyaman",
+        "Vegetasi": "Tidak Rindang",
+        "Skor_Kualitas": 34,
+        "Kelas_Kualitas": "Buruk",
+        "Kecamatan": "Kec. Marpoyan Damai",
+        "Kelurahan": "Kel. Wojorejo",
+        "Latitude": 0.503155,
+        "Longitude": 101.450991,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4509911,
+          0.5031548
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 29,
+      "properties": {
+        "Kode": "RTH-29",
+        "Nama_Objek": "Sengon Peneduh Air Hitam",
+        "Nama_Pohon": "Sengon Peneduh Air Hitam",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Pohon Sengon (Falcataria moluccana)",
+        "Kondisi": "Cukup Terawat",
+        "Kebersihan": "Cukup Bersih",
+        "Keamanan": "Cukup Aman",
+        "Kenyamanan": "Cukup",
+        "Vegetasi": "Sedang",
+        "Skor_Kualitas": 65,
+        "Kelas_Kualitas": "Sedang",
+        "Kecamatan": "Kec. Payung Sekaki",
+        "Kelurahan": "Kel. Air Hitam",
+        "Latitude": 0.532809,
+        "Longitude": 101.423177,
+        "Sumber_Data": "Survei Lapangan Awal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4231772,
+          0.5328094
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 30,
+      "properties": {
+        "Kode": "RTH-30",
+        "Nama_Objek": "Mahoni & Pos Teduh Tangkerang Labuai",
+        "Nama_Pohon": "Mahoni & Pos Teduh Tangkerang Labuai",
+        "Kategori": "Fasilitas & Vegetasi RTH",
+        "Jenis": "Pohon Mahoni + Bangku Teduh",
+        "Kondisi": "Cukup Terawat",
+        "Kebersihan": "Cukup Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Rindang",
+        "Skor_Kualitas": 76,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Bukit Raya",
+        "Kelurahan": "Kel. Tangkerang Labuai",
+        "Latitude": 0.489376,
+        "Longitude": 101.476092,
+        "Sumber_Data": "Pelengkap Cakupan Kecamatan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.476092,
+          0.489376
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 31,
+      "properties": {
+        "Kode": "RTH-31",
+        "Nama_Objek": "Glodokan Tiang Tangkerang Selatan",
+        "Nama_Pohon": "Glodokan Tiang Tangkerang Selatan",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Glodokan Tiang (Polyalthia longifolia)",
+        "Kondisi": "Kurang Terawat",
+        "Kebersihan": "Kotor",
+        "Keamanan": "Cukup Aman",
+        "Kenyamanan": "Tidak Nyaman",
+        "Vegetasi": "Tidak Rindang",
+        "Skor_Kualitas": 39,
+        "Kelas_Kualitas": "Buruk",
+        "Kecamatan": "Kec. Bukit Raya",
+        "Kelurahan": "Kel. Tangkerang Selatan",
+        "Latitude": 0.490816,
+        "Longitude": 101.460112,
+        "Sumber_Data": "Pelengkap Cakupan Kecamatan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.460112,
+          0.490816
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 32,
+      "properties": {
+        "Kode": "RTH-32",
+        "Nama_Objek": "Angsana Tepian Pesisir Siak",
+        "Nama_Pohon": "Angsana Tepian Pesisir Siak",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Pohon Angsana (Pterocarpus indicus)",
+        "Kondisi": "Kurang Terawat",
+        "Kebersihan": "Kotor",
+        "Keamanan": "Rawan",
+        "Kenyamanan": "Tidak Nyaman",
+        "Vegetasi": "Sedang",
+        "Skor_Kualitas": 43,
+        "Kelas_Kualitas": "Buruk",
+        "Kecamatan": "Kec. Lima Puluh",
+        "Kelurahan": "Kel. Pesisir",
+        "Latitude": 0.540779,
+        "Longitude": 101.455283,
+        "Sumber_Data": "Pelengkap Cakupan Kecamatan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.455283,
+          0.540779
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 33,
+      "properties": {
+        "Kode": "RTH-33",
+        "Nama_Objek": "Ketapang Kencana Koridor Air Hitam",
+        "Nama_Pohon": "Ketapang Kencana Koridor Air Hitam",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Ketapang Kencana (Terminalia mantaly)",
+        "Kondisi": "Kurang Terawat",
+        "Kebersihan": "Cukup Bersih",
+        "Keamanan": "Rawan",
+        "Kenyamanan": "Tidak Nyaman",
+        "Vegetasi": "Tidak Rindang",
+        "Skor_Kualitas": 40,
+        "Kelas_Kualitas": "Buruk",
+        "Kecamatan": "Kec. Payung Sekaki",
+        "Kelurahan": "Kel. Air Hitam",
+        "Latitude": 0.531682,
+        "Longitude": 101.401878,
+        "Sumber_Data": "Pelengkap Cakupan Kecamatan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.401878,
+          0.531682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 34,
+      "properties": {
+        "Kode": "RTH-34",
+        "Nama_Objek": "Pulai Rawa & Papan Edukasi Lembah Sari",
+        "Nama_Pohon": "Pulai Rawa & Papan Edukasi Lembah Sari",
+        "Kategori": "Fasilitas & Vegetasi RTH",
+        "Jenis": "Pohon Pulai + Papan Informasi Danau",
+        "Kondisi": "Cukup Terawat",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Cukup Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Rindang",
+        "Skor_Kualitas": 76,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Rumbai Pesisir",
+        "Kelurahan": "Kel. Lembah Sari",
+        "Latitude": 0.583104,
+        "Longitude": 101.472708,
+        "Sumber_Data": "Pelengkap Cakupan Kecamatan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.472708,
+          0.583104
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 35,
+      "properties": {
+        "Kode": "RTH-35",
+        "Nama_Objek": "Akasia Tepian Limbungan",
+        "Nama_Pohon": "Akasia Tepian Limbungan",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Pohon Akasia (Acacia auriculiformis)",
+        "Kondisi": "Kurang Terawat",
+        "Kebersihan": "Kotor",
+        "Keamanan": "Rawan",
+        "Kenyamanan": "Tidak Nyaman",
+        "Vegetasi": "Tidak Rindang",
+        "Skor_Kualitas": 34,
+        "Kelas_Kualitas": "Buruk",
+        "Kecamatan": "Kec. Rumbai Pesisir",
+        "Kelurahan": "Kel. Limbungan",
+        "Latitude": 0.559379,
+        "Longitude": 101.465204,
+        "Sumber_Data": "Pelengkap Cakupan Kecamatan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.465204,
+          0.559379
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 36,
+      "properties": {
+        "Kode": "RTH-36",
+        "Nama_Objek": "Tanjung & Bangku Taman Cinta Raja",
+        "Nama_Pohon": "Tanjung & Bangku Taman Cinta Raja",
+        "Kategori": "Fasilitas & Vegetasi RTH",
+        "Jenis": "Pohon Tanjung + Bangku Pedestrian",
+        "Kondisi": "Baik",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Rindang",
+        "Skor_Kualitas": 85,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Sail",
+        "Kelurahan": "Kel. Cinta Raja",
+        "Latitude": 0.507129,
+        "Longitude": 101.456819,
+        "Sumber_Data": "Pelengkap Cakupan Kecamatan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.456819,
+          0.507129
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 37,
+      "properties": {
+        "Kode": "RTH-37",
+        "Nama_Objek": "Beringin Teduh Padang Terubuk",
+        "Nama_Pohon": "Beringin Teduh Padang Terubuk",
+        "Kategori": "Pohon Peneduh",
+        "Jenis": "Pohon Beringin (Ficus benjamina)",
+        "Kondisi": "Baik",
+        "Kebersihan": "Cukup Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Rindang",
+        "Skor_Kualitas": 82,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Senapelan",
+        "Kelurahan": "Kel. Padang Terubuk",
+        "Latitude": 0.532288,
+        "Longitude": 101.434556,
+        "Sumber_Data": "Pelengkap Cakupan Kecamatan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.434556,
+          0.532288
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 38,
+      "properties": {
+        "Kode": "RTH-38",
+        "Nama_Objek": "Tabebuya & Lampu Taman Jadi Rejo",
+        "Nama_Pohon": "Tabebuya & Lampu Taman Jadi Rejo",
+        "Kategori": "Fasilitas & Vegetasi RTH",
+        "Jenis": "Pohon Tabebuya + Lampu Surya",
+        "Kondisi": "Cukup Terawat",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Sedang",
+        "Skor_Kualitas": 76,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Sukajadi",
+        "Kelurahan": "Kel. Jadi Rejo",
+        "Latitude": 0.515436,
+        "Longitude": 101.443664,
+        "Sumber_Data": "Pelengkap Cakupan Kecamatan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.443664,
+          0.515436
+        ]
+      }
+    }
+  ]
+}

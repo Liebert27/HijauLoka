@@ -1,304 +1,985 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HijauLoka: Observatorium Spasial &amp; Kualitas RTH Kota Pekanbaru</title>
     <link
       rel="icon"
-      type="image/x-icon"
-      href="https://openlayers.org/favicon.ico"
-    />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WebGIS Ruang Terbuka Hijau (RTH) Kota Pekanbaru</title>
-    <!-- Bootstrap 5 CSS -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B6B43'/%3E%3Cpath d='M8 23C8 14 15 8 24 8C24 17 18 23 8 23Z' fill='none' stroke='%23F4F1EA' stroke-width='2.2'/%3E%3Cpath d='M8 23L19 13' stroke='%23F4F1EA' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
     />
   </head>
-
   <body>
-    <!-- Navbar Navigasi -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
-      <div class="container-fluid px-4">
-        <a class="navbar-brand fw-bold" href="#" id="brand-home">
-          🌿 WebGIS RTH Pekanbaru
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#ikhtisar" class="brand" id="brand-link" aria-label="HijauLoka, kembali ke tampilan Ikhtisar">
+          <svg
+            class="brand-mark"
+            width="32"
+            height="32"
+            viewBox="0 0 32 32"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <rect x="1" y="1" width="30" height="30" rx="6" class="brand-mark-bg" />
+            <path
+              d="M8 23C8 13.8 14.8 8 24 8C24 17.2 18.2 23 8 23Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <path
+              d="M11.5 20.5C12.5 15.5 16.5 12 21.5 11.2"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-dasharray="2 2"
+            />
+            <path
+              d="M8 23L18.5 13.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">HijauLoka</span>
+            <span class="brand-sub">Atlas RTH Kota Pekanbaru</span>
+          </span>
         </a>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto gap-2">
-            <li class="nav-item">
-              <button class="btn btn-light btn-sm fw-semibold" id="nav-home">
-                Beranda (Profil)
-              </button>
-            </li>
-            <li class="nav-item">
-              <button class="btn btn-outline-light btn-sm fw-semibold" id="nav-map">
-                Buka Peta Interaktif
-              </button>
-            </li>
-          </ul>
+
+        <nav class="primary-nav" aria-label="Navigasi tampilan aplikasi">
+          <button
+            type="button"
+            class="nav-tab is-active"
+            data-view-target="overview"
+            id="tab-overview"
+            aria-current="page"
+          >
+            Ikhtisar &amp; 3D Kota
+          </button>
+          <button
+            type="button"
+            class="nav-tab"
+            data-view-target="map"
+            id="tab-map"
+          >
+            Peta WebGIS
+          </button>
+          <button
+            type="button"
+            class="nav-tab"
+            data-view-target="matrix"
+            id="tab-matrix"
+          >
+            Matriks 12 Kecamatan
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button
+            type="button"
+            class="theme-btn"
+            id="theme-toggle"
+            aria-pressed="false"
+            aria-label="Ganti tema warna terang atau gelap"
+          >
+            <svg
+              class="theme-icon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2" />
+              <path
+                d="M12 2V4M12 20V22M4.93 4.93L6.34 6.34M17.66 17.66L19.07 19.07M2 12H4M20 12H22M4.93 19.07L6.34 17.66M17.66 6.34L19.07 4.93"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span id="theme-label">Mode Gelap</span>
+          </button>
         </div>
       </div>
-    </nav>
+    </header>
 
-    <!-- ================= HALAMAN HOME (PROFIL WEB) ================= -->
-    <main id="home-page" class="home-wrapper">
-      <!-- Hero Section -->
-      <section class="hero-section text-white py-5">
-        <div class="container py-4">
-          <div class="row align-items-center">
-            <div class="col-lg-8">
-              <span class="badge bg-light text-success mb-3 px-3 py-2">
-                Sistem Informasi Geografis — Studi Kasus RTH
-              </span>
-              <h1 class="display-5 fw-bold mb-3">
-                Pemetaan &amp; Analisis Jangkauan Ruang Terbuka Hijau (RTH)
-              </h1>
-              <p class="lead mb-4">
-                Platform WebGIS berbasis OpenLayers untuk memetakan sebaran
-                vegetasi pohon, menganalisis cakupan layanan RTH menggunakan
-                metode <strong>Buffer &amp; Overlay</strong>, serta
-                mengidentifikasi wilayah <strong>Blank Spot</strong> sebagai
-                rekomendasi prioritas penanaman baru di Kota Pekanbaru.
+    <main id="main-content">
+      <!-- Status Memuat & Galat Global (R-27) -->
+      <div id="app-status-banner" class="status-banner" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="app-status-text">Memuat lapisan GeoJSON Kota Pekanbaru...</span>
+        <button type="button" id="btn-retry-load" class="btn-secondary btn-compact" hidden>
+          Muat Ulang Data
+        </button>
+      </div>
+
+      <!-- ================= TAMPILAN 1: IKHTISAR & DIORAMA 3D ================= -->
+      <section id="view-overview" class="view-panel is-visible" aria-labelledby="hero-heading">
+        <div class="overview-shell">
+          <div class="hero-stage">
+            <div class="hero-copy">
+              <p class="coord-line">
+                <span>00°30'25" LU · 101°26'52" BT</span>
+                <span>WGS 1984 / UTM Zona 47N · 12 Kecamatan</span>
               </p>
-              <button
-                class="btn btn-light btn-lg text-success fw-bold px-4 shadow"
-                id="btn-buka-peta"
-              >
-                Jelajahi Peta Interaktif →
+              <h1 id="hero-heading" class="editorial-title">
+                Klasifikasi Kualitas &amp; Jangkauan Ruang Terbuka Hijau Kota Pekanbaru
+              </h1>
+              <p class="editorial-lead">
+                Observatorium spasial yang memadukan hasil analisis <strong>Buffer &amp; Overlay</strong>
+                pada 58 kelurahan dengan evaluasi lapangan terhadap <strong>pohon peneduh, fasilitas taman,
+                dan koridor pedestrian</strong> untuk memetakan mutu layanan RTH ke dalam kelas
+                <strong>Baik, Sedang, dan Buruk</strong>.
+              </p>
+
+              <div class="hero-cta-row">
+                <button type="button" class="btn-primary" id="cta-open-map">
+                  Buka Peta Klasifikasi RTH
+                </button>
+                <button type="button" class="btn-secondary" id="cta-open-matrix">
+                  Bandingkan 12 Kecamatan
+                </button>
+              </div>
+
+              <dl class="city-ledger" aria-label="Ringkasan indikator spasial Kota Pekanbaru">
+                <div class="ledger-cell">
+                  <dt>Indeks Kualitas Kota</dt>
+                  <dd class="ledger-val" id="stat-city-score">-- / 100</dd>
+                  <dd class="ledger-note" id="stat-city-classes">Memuat klasifikasi 12 kecamatan...</dd>
+                </div>
+                <div class="ledger-cell">
+                  <dt>Area Terjangkau Buffer</dt>
+                  <dd class="ledger-val text-baik" id="stat-terjangkau">Memuat...</dd>
+                  <dd class="ledger-note" id="stat-terjangkau-persen">Menghitung rasio luas...</dd>
+                </div>
+                <div class="ledger-cell">
+                  <dt>Zona Blank Spot</dt>
+                  <dd class="ledger-val text-buruk" id="stat-blankspot">Memuat...</dd>
+                  <dd class="ledger-note" id="stat-blankspot-persen">Prioritas penanaman baru</dd>
+                </div>
+                <div class="ledger-cell">
+                  <dt>Objek Survei Terpetakan</dt>
+                  <dd class="ledger-val" id="stat-survey-total">Memuat...</dd>
+                  <dd class="ledger-note" id="stat-survey-detail">Pohon, taman, dan pedestrian</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Panggung Diorama Peta 3D Interaktif -->
+            <div class="diorama-frame" aria-labelledby="diorama-title">
+              <div class="diorama-header">
+                <div>
+                  <h2 id="diorama-title" class="diorama-heading">
+                    Diorama Topografi 3D Kecamatan
+                  </h2>
+                  <p class="diorama-sub">
+                    Geser kanvas untuk memutar sudut pandang, klik prisma kecamatan untuk memeriksa detailnya.
+                  </p>
+                </div>
+                <div class="diorama-controls">
+                  <button
+                    type="button"
+                    class="btn-chip"
+                    id="btn-3d-zoom-in"
+                    aria-label="Perbesar tampilan diorama 3D"
+                  >
+                    +
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-chip"
+                    id="btn-3d-zoom-out"
+                    aria-label="Perkecil tampilan diorama 3D"
+                  >
+                    -
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-chip"
+                    id="btn-3d-autorotate"
+                    aria-pressed="false"
+                  >
+                    Putar Otomatis
+                  </button>
+                  <button type="button" class="btn-chip" id="btn-3d-reset">
+                    Reset Sudut
+                  </button>
+                </div>
+              </div>
+
+              <div class="diorama-metric-bar" role="group" aria-label="Pilih metrik tinggi ekstrusi 3D">
+                <span class="metric-bar-label">Tinggi Ekstrusi:</span>
+                <button
+                  type="button"
+                  class="metric-pill is-active"
+                  data-metric="skorAkhir"
+                  aria-pressed="true"
+                >
+                  Skor Kualitas (0-100)
+                </button>
+                <button
+                  type="button"
+                  class="metric-pill"
+                  data-metric="persenTerjangkau"
+                  aria-pressed="false"
+                >
+                  % Terjangkau RTH
+                </button>
+                <button
+                  type="button"
+                  class="metric-pill"
+                  data-metric="sampelTotal"
+                  aria-pressed="false"
+                >
+                  Jumlah Objek Survei
+                </button>
+              </div>
+
+              <div class="diorama-canvas-wrap">
+                <span class="corner-tick tick-tl" aria-hidden="true">+ 0.65°LU</span>
+                <span class="corner-tick tick-tr" aria-hidden="true">101.56°BT +</span>
+                <span class="corner-tick tick-bl" aria-hidden="true">+ 101.35°BT</span>
+                <span class="corner-tick tick-br" aria-hidden="true">0.42°LU +</span>
+                <canvas
+                  id="diorama-canvas"
+                  width="760"
+                  height="430"
+                  aria-label="Visualisasi peta 3D ekstrusi kualitas RTH 12 kecamatan Kota Pekanbaru"
+                ></canvas>
+              </div>
+
+              <!-- Pemilih Kecamatan Aksesibel Keyboard untuk 3D -->
+              <div
+                id="diorama-district-chips"
+                class="diorama-chip-strip"
+                role="group"
+                aria-label="Pilih kecamatan pada diorama 3D menggunakan papan ketik"
+              ></div>
+
+              <!-- Ringkasan Kecamatan Terpilih pada Diorama 3D -->
+              <div class="diorama-readout" id="diorama-readout" aria-live="polite">
+                <div class="readout-main">
+                  <div class="readout-title-row">
+                    <h3 id="diorama-kec-name" class="readout-kec">Memuat kecamatan...</h3>
+                    <span id="diorama-kec-badge" class="quality-badge">--</span>
+                    <span id="diorama-kec-rating" class="rating-pill">Rating -- / 5.0</span>
+                  </div>
+                  <p id="diorama-kec-summary" class="readout-desc">
+                    Pilih salah satu kecamatan pada kanvas 3D atau tombol di atas untuk membaca ringkasan kualitas RTH.
+                  </p>
+                </div>
+                <div class="readout-meta">
+                  <div class="mini-counts" id="diorama-kec-counts">
+                    <span>Pohon: -</span>
+                    <span>Taman: -</span>
+                    <span>Pedestrian: -</span>
+                  </div>
+                  <button type="button" class="btn-primary btn-compact" id="btn-3d-inspect-map">
+                    Periksa di Peta 2D
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pita Diagnostik Asimetris (RHYTHM 3: bukan grid 3 kartu seragam) -->
+          <div class="diagnostic-band">
+            <article class="diagnostic-narrative">
+              <h2 class="section-heading">Temuan Kritis Sebaran &amp; Kualitas RTH Pekanbaru</h2>
+              <p>
+                Data spasial menunjukkan ketimpangan tajam antara <strong>kecamatan inti kota</strong>
+                (Pekanbaru, Sail, Sukajadi, Senapelan, Marpoyan Damai) dan <strong>kecamatan sabuk luar</strong>
+                (Tenayan Raya, Rumbai Pesisir, Rumbai, Bukit Raya, Payung Sekaki). Kecamatan Sail mencatat
+                proporsi area terjangkau tertinggi (48,88%) karena beriris langsung dengan radius layanan RTH
+                pusat kota, sementara Kecamatan Lima Puluh tercatat 100% berada pada zona <em>Blank Spot</em>.
+              </p>
+              <p>
+                Di sisi mutu vegetasi, klaster pendidikan seperti kawasan Kampus Unilak dan PCR di Rumbai
+                serta Taman Unri di Tampan memiliki kerindangan kanopi tinggi, tetapi luas bentang lahan
+                kecamatannya membuat lebih dari 87% hingga 96% wilayah pinggirannya belum terlayani RTH publik.
+              </p>
+            </article>
+
+            <aside class="diagnostic-bars" aria-labelledby="dist-quality-heading">
+              <div class="dist-header">
+                <h2 id="dist-quality-heading" class="section-heading">
+                  Komposisi Kelas Kualitas RTH
+                </h2>
+                <p class="small-muted">
+                  Klik salah satu segmen kelas di bawah untuk memfilter Peta WebGIS secara langsung.
+                </p>
+              </div>
+
+              <div class="proportion-group" id="overview-proportion-bars">
+                <!-- Diisi otomatis dari data aktual GeoJSON -->
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAMPILAN 2: PETA WEBGIS INTERAKTIF ================= -->
+      <section id="view-map" class="view-panel" aria-label="Peta WebGIS Interaktif Kota Pekanbaru" hidden>
+        <div class="map-workspace">
+          <div id="map" class="ol-map-canvas" tabindex="0" aria-label="Kanvas Peta OpenLayers RTH Pekanbaru"></div>
+
+          <!-- Status Filter Kosong (Empty State - R-27) -->
+          <div id="map-empty-state" class="map-empty-banner" role="status" hidden>
+            <div>
+              <strong>Tidak ada fitur peta yang cocok dengan kombinasi filter aktif.</strong>
+              <span>Longgarkan pilihan kecamatan, kelas kualitas, atau kondisi tajuk.</span>
+            </div>
+            <button type="button" class="btn-primary btn-compact" id="btn-empty-reset">
+              Pulihkan Semua Filter
+            </button>
+          </div>
+
+          <!-- Pita Mode Pilih Koordinat Titik Baru di Peta -->
+          <div id="pick-mode-banner" class="pick-mode-banner" role="status" hidden>
+            <div>
+              <strong>Mode Pilih Lokasi Aktif</strong>
+              <span>Klik sembarang titik di dalam wilayah Kota Pekanbaru pada peta untuk mengisi koordinat otomatis.</span>
+            </div>
+            <div class="pick-banner-actions">
+              <button type="button" class="btn-secondary btn-compact" id="btn-open-modal-manual">
+                Isi Manual
+              </button>
+              <button type="button" class="btn-secondary btn-compact" id="btn-cancel-pick">
+                Batal
               </button>
             </div>
           </div>
+
+          <!-- Popup Fitur Klik OpenLayers -->
+          <div id="popup" class="ol-popup" role="dialog" aria-label="Detail objek peta terpilih">
+            <button
+              type="button"
+              id="popup-closer"
+              class="ol-popup-closer"
+              aria-label="Tutup jendela info fitur"
+            >
+              ×
+            </button>
+            <div id="popup-content"></div>
+          </div>
+
+          <!-- Panel Kiri: Kontrol Peta, Mode Tematik, & Filter -->
+          <aside class="map-left-dock" id="map-controls-dock" aria-label="Kontrol lapisan dan filter peta">
+            <div class="dock-header">
+              <h2 class="dock-title">Kontrol Peta &amp; Filter</h2>
+              <button
+                type="button"
+                class="icon-toggle-btn"
+                id="btn-toggle-controls"
+                aria-expanded="true"
+                aria-controls="controls-dock-body"
+              >
+                Lipat
+              </button>
+            </div>
+
+            <div id="controls-dock-body" class="dock-body">
+              <div class="data-source-strip" id="data-source-strip" aria-live="polite">
+                <span class="source-indicator" id="data-source-dot" aria-hidden="true"></span>
+                <span id="data-source-label">Memeriksa sumber data...</span>
+              </div>
+
+              <button type="button" class="btn-primary btn-full" id="btn-start-pick-point">
+                + Tambah Titik RTH di Peta
+              </button>
+
+              <div class="field-group">
+                <label class="field-label" for="thematic-mode">Mode Peta Tematik Utama</label>
+                <select id="thematic-mode" class="field-select">
+                  <option value="quality" selected>
+                    Klasifikasi Kualitas RTH (Baik / Sedang / Buruk)
+                  </option>
+                  <option value="coverage">
+                    Jangkauan Buffer &amp; Blank Spot (ArcMap)
+                  </option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="basemap-select">Peta Dasar (Basemap)</label>
+                <select id="basemap-select" class="field-select">
+                  <option value="osm" selected>OpenStreetMap Standar</option>
+                  <option value="satellite">Citra Satelit (Esri World Imagery)</option>
+                </select>
+              </div>
+
+              <fieldset class="layer-fieldset">
+                <legend class="field-label">Lapisan Spasial Aktif</legend>
+                <label class="check-row" for="chk-analisis">
+                  <input type="checkbox" id="chk-analisis" checked />
+                  <span>Poligon Zona &amp; Kecamatan (212)</span>
+                </label>
+                <label class="check-row" for="chk-taman">
+                  <input type="checkbox" id="chk-taman" checked />
+                  <span>Area Taman RTH (5)</span>
+                </label>
+                <label class="check-row" for="chk-pedestrian">
+                  <input type="checkbox" id="chk-pedestrian" checked />
+                  <span>Koridor Pedestrian (6)</span>
+                </label>
+                <label class="check-row" for="chk-pohon">
+                  <input type="checkbox" id="chk-pohon" checked />
+                  <span>Titik Pohon &amp; Fasilitas (38)</span>
+                </label>
+                <label class="check-row" for="chk-heatmap">
+                  <input type="checkbox" id="chk-heatmap" />
+                  <span>Heatmap Kerapatan Pohon</span>
+                </label>
+              </fieldset>
+
+              <div class="field-group">
+                <label class="field-label" for="filter-kecamatan">Fokus Kecamatan</label>
+                <select id="filter-kecamatan" class="field-select">
+                  <option value="ALL">Semua Kecamatan (12)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="filter-kelas">Filter Kelas Kualitas RTH</label>
+                <select id="filter-kelas" class="field-select">
+                  <option value="ALL">Semua Kelas (Baik, Sedang, Buruk)</option>
+                  <option value="Baik">Baik (Skor &ge; 70)</option>
+                  <option value="Sedang">Sedang (Skor 50 - 69)</option>
+                  <option value="Buruk">Buruk / Prioritas (Skor &lt; 50)</option>
+                </select>
+              </div>
+
+              <fieldset class="layer-fieldset">
+                <legend class="field-label">Filter Status Buffer ArcMap</legend>
+                <label class="check-row" for="chk-status-terjangkau">
+                  <input
+                    type="checkbox"
+                    id="chk-status-terjangkau"
+                    class="filter-status"
+                    value="Terjangkau RTH"
+                    checked
+                  />
+                  <span>Zona Terjangkau RTH</span>
+                </label>
+                <label class="check-row" for="chk-status-blankspot">
+                  <input
+                    type="checkbox"
+                    id="chk-status-blankspot"
+                    class="filter-status"
+                    value="Prioritas Penanaman (Blank Spot)"
+                    checked
+                  />
+                  <span>Prioritas Penanaman (Blank Spot)</span>
+                </label>
+              </fieldset>
+
+              <div class="field-group">
+                <label class="field-label" for="filter-vegetasi">Filter Kerindangan Vegetasi</label>
+                <select id="filter-vegetasi" class="field-select">
+                  <option value="ALL">Semua Tingkat Kerindangan</option>
+                </select>
+              </div>
+
+              <div class="dock-footer-actions">
+                <button type="button" class="btn-secondary btn-full" id="btn-reset-filters">
+                  Reset Filter &amp; Tampilkan Kota
+                </button>
+              </div>
+
+              <div class="hover-readout" aria-live="polite">
+                <span class="hover-label">Sorotan Kursor:</span>
+                <div id="hover-info" class="hover-value">Arahkan kursor pada objek di peta</div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Kotak Legenda yang Bisa Di-Minimize (Revisi #1) -->
+          <aside class="legend-dock" id="legend-dock" aria-label="Legenda visualisasi peta">
+            <div class="legend-header">
+              <h2 class="legend-title" id="legend-heading">Legenda Kualitas RTH</h2>
+              <button
+                type="button"
+                class="icon-toggle-btn"
+                id="btn-toggle-legend"
+                aria-expanded="true"
+                aria-controls="legend-body"
+              >
+                Kecilkan
+              </button>
+            </div>
+            <div id="legend-body" class="legend-body">
+              <!-- Diperbarui dinamis sesuai mode tematik aktif -->
+            </div>
+          </aside>
+
+          <!-- Panel Kanan: Sintesis & Evaluasi Kecamatan Saat Diklik (Revisi #2 & #3) -->
+          <aside
+            class="district-drawer"
+            id="district-drawer"
+            aria-label="Panel evaluasi dan kesimpulan kecamatan"
+          >
+            <div class="drawer-header">
+              <div>
+                <span class="drawer-kicker">Panel Analisis Kecamatan</span>
+                <h2 class="drawer-title" id="drawer-title">Pilih Kecamatan</h2>
+              </div>
+              <button
+                type="button"
+                class="icon-toggle-btn"
+                id="btn-toggle-drawer"
+                aria-expanded="true"
+                aria-controls="drawer-body"
+              >
+                Kecilkan
+              </button>
+            </div>
+
+            <div id="drawer-body" class="drawer-body">
+              <div class="field-group drawer-picker-wrap">
+                <label class="field-label" for="drawer-district-select">
+                  Periksa Kecamatan Secara Langsung
+                </label>
+                <select id="drawer-district-select" class="field-select">
+                  <option value="">Klik wilayah di peta atau pilih dari daftar...</option>
+                </select>
+              </div>
+
+              <!-- Empty State sebelum kecamatan diklik -->
+              <div id="drawer-empty" class="drawer-empty-state">
+                <p>
+                  <strong>Belum ada kecamatan yang dipilih.</strong> Klik poligon wilayah, titik pohon,
+                  taman, atau jalur pedestrian mana pun pada peta untuk melihat jumlah pohon, taman,
+                  pedestrian, rating terukur, deskripsi spasial, serta kesimpulan akhir kecamatannya.
+                </p>
+              </div>
+
+              <!-- Konten Detail Kecamatan Terpilih -->
+              <div id="drawer-content" class="drawer-detail" hidden>
+                <div class="drawer-status-bar">
+                  <span id="drawer-badge" class="quality-badge">Baik</span>
+                  <span id="drawer-rank" class="rank-label">Peringkat #1 dari 12</span>
+                  <span id="drawer-clicked-zone" class="clicked-zone-note"></span>
+                </div>
+
+                <!-- Blok Rating & Indeks Terukur -->
+                <div class="rating-card">
+                  <div class="rating-primary">
+                    <span class="rating-number" id="drawer-rating-num">4.6</span>
+                    <span class="rating-scale">/ 5.0</span>
+                    <div class="rating-bars" id="drawer-rating-bars" aria-hidden="true"></div>
+                    <span class="rating-index" id="drawer-score-num">Indeks 92 / 100</span>
+                  </div>
+                  <div class="subscore-list">
+                    <div class="subscore-row">
+                      <span>Mutu Objek (45%)</span>
+                      <strong id="drawer-sub-mutu">85</strong>
+                    </div>
+                    <div class="subscore-row">
+                      <span>Cakupan Buffer (35%)</span>
+                      <strong id="drawer-sub-cakupan">100</strong>
+                    </div>
+                    <div class="subscore-row">
+                      <span>Infrastruktur (20%)</span>
+                      <strong id="drawer-sub-infra">92</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tiga Hitungan Utama per Kecamatan (Pohon, Taman, Pedestrian) -->
+                <div class="district-count-grid" aria-label="Jumlah data RTH pada kecamatan terpilih">
+                  <div class="count-box">
+                    <span class="count-num" id="drawer-count-pohon">0</span>
+                    <span class="count-label">Titik Pohon</span>
+                    <span class="count-sub" id="drawer-sub-pohon">0 Baik · 0 Sedang · 0 Buruk</span>
+                  </div>
+                  <div class="count-box">
+                    <span class="count-num" id="drawer-count-taman">0</span>
+                    <span class="count-label">Area Taman</span>
+                    <span class="count-sub" id="drawer-sub-taman">Poligon RTH</span>
+                  </div>
+                  <div class="count-box">
+                    <span class="count-num" id="drawer-count-pedestrian">0</span>
+                    <span class="count-label">Pedestrian</span>
+                    <span class="count-sub" id="drawer-sub-pedestrian">Koridor survei</span>
+                  </div>
+                </div>
+
+                <!-- Proporsi Luas Jangkauan Buffer -->
+                <div class="coverage-meter-box">
+                  <div class="coverage-meter-head">
+                    <span>Terjangkau: <strong id="drawer-luas-terj">0 Ha</strong></span>
+                    <span>Blank Spot: <strong id="drawer-luas-blank">0 Ha</strong></span>
+                  </div>
+                  <div class="coverage-track" role="img" aria-label="Proporsi area terjangkau dibanding blank spot">
+                    <div class="coverage-fill" id="drawer-coverage-fill" style="width: 0%"></div>
+                  </div>
+                  <div class="coverage-foot" id="drawer-kelurahan-meta">
+                    0 kelurahan · Total luas 0 Ha
+                  </div>
+                </div>
+
+                <!-- Deskripsi Wilayah -->
+                <div class="narrative-block">
+                  <h3 class="narrative-title">Deskripsi Kondisi Spasial</h3>
+                  <p id="drawer-description" class="narrative-text"></p>
+                </div>
+
+                <!-- Kesimpulan Akhir Kecamatan -->
+                <div class="conclusion-block">
+                  <h3 class="narrative-title">Kesimpulan Akhir &amp; Rekomendasi</h3>
+                  <p id="drawer-conclusion" class="narrative-text"></p>
+                </div>
+
+                <!-- Daftar Objek Interaktif dalam Kecamatan Ini -->
+                <div class="feature-inventory">
+                  <h3 class="narrative-title">Daftar Pohon, Taman &amp; Pedestrian Kecamatan</h3>
+                  <ul id="drawer-feature-list" class="inventory-list"></ul>
+                </div>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 
-      <!-- Ringkasan Statistik Otomatis dari DataRTH.json & PohonRTH.json -->
-      <section class="container my-5">
-        <h4 class="fw-bold text-success mb-3">Ringkasan Hasil Analisis Spasial</h4>
-        <div class="row g-3">
-          <div class="col-md-3 col-sm-6">
-            <div class="card stat-card border-success h-100 shadow-sm">
-              <div class="card-body">
-                <div class="text-muted small">Area Terjangkau RTH</div>
-                <h3 class="fw-bold text-success mt-1" id="stat-terjangkau">Memuat...</h3>
-                <div class="small text-secondary" id="stat-terjangkau-persen">-</div>
-              </div>
+      <!-- ================= TAMPILAN 3: MATRIKS 12 KECAMATAN & METODOLOGI ================= -->
+      <section
+        id="view-matrix"
+        class="view-panel"
+        aria-labelledby="matrix-heading"
+        hidden
+      >
+        <div class="matrix-shell">
+          <div class="matrix-header">
+            <div>
+              <p class="coord-line">Audit Perbandingan Lintas Wilayah Administrasi</p>
+              <h2 id="matrix-heading" class="editorial-h2">
+                Matriks Evaluasi RTH 12 Kecamatan Kota Pekanbaru
+              </h2>
+              <p class="matrix-intro">
+                Tabel berikut menggabungkan hasil ekstraksi luas <em>Buffer &amp; Union</em> (ArcMap)
+                dengan skor pengamatan lapangan pada 38 titik pohon/fasilitas, 5 area taman, dan
+                6 koridor pedestrian. Klik baris mana pun untuk membuka lokasi kecamatan di peta.
+              </p>
             </div>
-          </div>
-          <div class="col-md-3 col-sm-6">
-            <div class="card stat-card border-danger h-100 shadow-sm">
-              <div class="card-body">
-                <div class="text-muted small">Prioritas Penanaman (Blank Spot)</div>
-                <h3 class="fw-bold text-danger mt-1" id="stat-blankspot">Memuat...</h3>
-                <div class="small text-secondary" id="stat-blankspot-persen">-</div>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-3 col-sm-6">
-            <div class="card stat-card border-primary h-100 shadow-sm">
-              <div class="card-body">
-                <div class="text-muted small">Total Zona Teranalisis</div>
-                <h3 class="fw-bold text-primary mt-1" id="stat-zona">Memuat...</h3>
-                <div class="small text-secondary">Poligon Kelurahan (Union)</div>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-3 col-sm-6">
-            <div class="card stat-card border-warning h-100 shadow-sm">
-              <div class="card-body">
-                <div class="text-muted small">Titik Vegetasi Survei</div>
-                <h3 class="fw-bold text-dark mt-1" id="stat-pohon">Memuat...</h3>
-                <div class="small text-secondary">Data Survei Lapangan</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- Profil Metode & Layer Data -->
-      <section class="container pb-5">
-        <div class="row g-4">
-          <div class="col-md-6">
-            <div class="card h-100 shadow-sm border-0 bg-light">
-              <div class="card-body p-4">
-                <h5 class="fw-bold text-success mb-3">Metode Analisis Spasial</h5>
-                <ul class="mb-0 text-secondary">
-                  <li class="mb-2">
-                    <strong>Buffer Analysis:</strong> Menentukan radius jangkauan
-                    layanan dari titik vegetasi RTH hasil survei dalam proyeksi
-                    UTM Zone 47N.
-                  </li>
-                  <li class="mb-2">
-                    <strong>Overlay (Clip &amp; Union):</strong> Memisahkan area
-                    yang sudah <em>Terjangkau RTH</em> dan area
-                    <em>Prioritas Penanaman (Blank Spot)</em> pada tiap
-                    kelurahan.
-                  </li>
-                  <li>
-                    <strong>Density Analysis (Heatmap):</strong> Memvisualisasikan
-                    tingkat kepadatan sebaran titik vegetasi secara langsung di
-                    peta.
-                  </li>
-                </ul>
+            <div class="matrix-toolbar">
+              <div class="field-group">
+                <label class="field-label" for="matrix-search">Cari Kecamatan</label>
+                <input
+                  type="search"
+                  id="matrix-search"
+                  class="field-input"
+                  placeholder="Misal: Rumbai, Sail, Tampan..."
+                />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="matrix-filter-kelas">Kelas Kualitas</label>
+                <select id="matrix-filter-kelas" class="field-select">
+                  <option value="ALL">Semua Kelas (12)</option>
+                  <option value="Baik">Baik</option>
+                  <option value="Sedang">Sedang</option>
+                  <option value="Buruk">Buruk</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="matrix-sort">Urutkan Berdasarkan</label>
+                <select id="matrix-sort" class="field-select">
+                  <option value="skor_desc" selected>Skor Kualitas Tertinggi</option>
+                  <option value="skor_asc">Skor Kualitas Terendah (Prioritas)</option>
+                  <option value="pohon_desc">Jumlah Pohon Terbanyak</option>
+                  <option value="terj_desc">% Terjangkau Tertinggi</option>
+                  <option value="blank_desc">Luas Blank Spot Terluas (Ha)</option>
+                </select>
               </div>
             </div>
           </div>
-          <div class="col-md-6">
-            <div class="card h-100 shadow-sm border-0 bg-light">
-              <div class="card-body p-4">
-                <h5 class="fw-bold text-success mb-3">Layer Data Spasial</h5>
-                <ul class="mb-0 text-secondary">
-                  <li class="mb-2">
-                    <strong>Layer Analisis Zona RTH (Polygon):</strong> Hasil
-                    klasifikasi kelurahan &amp; perhitungan luas (Ha).
-                  </li>
-                  <li class="mb-2">
-                    <strong>Layer Titik Pohon RTH (Point):</strong> Lokasi
-                    vegetasi survei beserta atribut kondisi dan kenyamanan.
-                  </li>
-                  <li class="mb-2">
-                    <strong>Layer Heatmap Kepadatan (Density):</strong> Sebaran
-                    kerapatan vegetasi RTH.
-                  </li>
-                  <li>
-                    <strong>Layer Pendukung (Polyline &amp; Polygon):</strong>
-                    Jalur Pedestrian dan Area Taman (siap diisi data survei).
-                  </li>
-                </ul>
-              </div>
+
+          <div class="table-scroll-wrap">
+            <table class="atlas-table" aria-describedby="matrix-heading">
+              <thead>
+                <tr>
+                  <th scope="col">Peringkat</th>
+                  <th scope="col">Kecamatan</th>
+                  <th scope="col" class="num-col">Kel.</th>
+                  <th scope="col" class="num-col">Pohon</th>
+                  <th scope="col" class="num-col">Taman</th>
+                  <th scope="col" class="num-col">Pedestrian</th>
+                  <th scope="col" class="num-col">Terjangkau (Ha / %)</th>
+                  <th scope="col" class="num-col">Blank Spot (Ha)</th>
+                  <th scope="col" class="num-col">Rating</th>
+                  <th scope="col">Klasifikasi</th>
+                  <th scope="col">Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="matrix-tbody">
+                <!-- Diisi dinamis oleh main.js -->
+              </tbody>
+            </table>
+
+            <!-- Empty State Pencarian Matriks (R-27) -->
+            <div id="matrix-empty-state" class="table-empty-state" hidden>
+              <p>Tidak ditemukan kecamatan yang sesuai dengan kata kunci atau filter kelas tersebut.</p>
+              <button type="button" class="btn-secondary btn-compact" id="btn-matrix-reset">
+                Tampilkan Semua Kecamatan
+              </button>
             </div>
+          </div>
+
+          <!-- Blok Metodologi Skoring & Kolofon Akademis -->
+          <div class="method-colophon-grid">
+            <article class="method-card">
+              <h3 class="section-heading">Rumus Klasifikasi Kualitas &amp; Rating Kecamatan</h3>
+              <p>
+                Setiap objek survei (pohon/fasilitas, poligon taman, dan koridor pedestrian) dinilai
+                menggunakan lima indikator lapangan berbobot: <strong>Kondisi Fisik (24%)</strong>,
+                <strong>Kerindangan Vegetasi (24%)</strong>, <strong>Kenyamanan Termal &amp; Ruang (20%)</strong>,
+                <strong>Kebersihan (16%)</strong>, serta <strong>Keamanan (16%)</strong>.
+              </p>
+              <ul class="formula-list">
+                <li>
+                  <strong>Mutu Objek Survei (45%):</strong> Rata-rata skor seluruh titik pohon, taman,
+                  dan jalur pedestrian yang berada di dalam batas administrasi kecamatan.
+                </li>
+                <li>
+                  <strong>Cakupan Spasial RTH (35%):</strong> Rasio luas <em>Terjangkau RTH</em> terhadap
+                  acuan target RTH publik perkotaan 20% (UU No. 26 Tahun 2007), bernilai penuh 100 apabila
+                  cakupan mencapai &ge; 20%.
+                </li>
+                <li>
+                  <strong>Kelengkapan Infrastruktur Hijau (20%):</strong> Kehadiran area taman publik aktif
+                  (50 poin), koridor pedestrian terpetakan (30 poin), serta kepadatan titik vegetasi
+                  (hingga 20 poin).
+                </li>
+              </ul>
+              <p class="small-muted">
+                <strong>Ambang Kelas Kualitas:</strong> Baik (&ge; 70 / Rating &ge; 3.5), Sedang (50 - 69 /
+                Rating 2.5 - 3.4), dan Buruk (&lt; 50 / Rating &lt; 2.5). Catatan sumber data: batas zona
+                jangkauan berasal dari pengolahan Buffer &amp; Union ArcMap (212 poligon, 63.684,17 Ha),
+                dipadukan dengan 29 titik survei awal dan 9 titik pelengkap cakupan lintas kecamatan
+                (tanpa lampiran foto lapangan).
+              </p>
+            </article>
+
+            <aside class="team-card" aria-labelledby="team-heading">
+              <h3 id="team-heading" class="section-heading">Identitas Riset &amp; Tim Penyusun</h3>
+              <p class="inst-meta">
+                <strong>Mata Kuliah Sistem Informasi Geografis (SIG)</strong><br />
+                Program Studi Teknik Informatika · Kelas 3 TI A<br />
+                Politeknik Caltex Riau · Tahun Akademik 2025/2026
+              </p>
+
+              <ul class="team-list" aria-label="Anggota kelompok penyusun">
+                <li>
+                  <span class="member-initials" aria-hidden="true">PB</span>
+                  <div>
+                    <strong>Pedro Al Buchori</strong>
+                    <span>NIM 2455301151</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="member-initials" aria-hidden="true">MS</span>
+                  <div>
+                    <strong>Muhammad Sarvin</strong>
+                    <span>Anggota Tim SIG</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="member-initials" aria-hidden="true">FI</span>
+                  <div>
+                    <strong>Fadhlan Ihsan</strong>
+                    <span>Anggota Tim SIG</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="member-initials" aria-hidden="true">AF</span>
+                  <div>
+                    <strong>Alif Fathan</strong>
+                    <span>Anggota Tim SIG</span>
+                  </div>
+                </li>
+              </ul>
+
+              <dl class="supervisor-meta">
+                <div>
+                  <dt>Dosen Pengampu</dt>
+                  <dd>Mardhiah Fadli, S.T., M.T.</dd>
+                </div>
+                <div>
+                  <dt>Asisten Instruktur Lab (AIL)</dt>
+                  <dd>Ahmad Ali Munawar, S.Tr.Kom.</dd>
+                </div>
+              </dl>
+            </aside>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- ================= HALAMAN PETA WEBGIS ================= -->
-    <section id="map-page" class="map-wrapper d-none">
-      <div id="map" class="map"></div>
-
-      <!-- Popup Informasi Fitur -->
-      <div id="popup" class="ol-popup">
-        <a href="#" id="popup-closer" class="ol-popup-closer"></a>
-        <div id="popup-content"></div>
-      </div>
-
-      <!-- Panel Kontrol Layer & Filter (Checkbox + Listbox) -->
-      <div class="overlay-container">
-        <h6 class="fw-bold text-success border-bottom pb-2 mb-2">
-          Kontrol Layer &amp; Filter
-        </h6>
-
-        <!-- Basemap Switcher -->
-        <div class="mb-2">
-          <label class="form-label small fw-bold mb-1" for="basemap-select">
-            Basemap:
-          </label>
-          <select id="basemap-select" class="form-select form-select-sm">
-            <option value="osm" selected>OpenStreetMap</option>
-            <option value="satellite">Satelit (Esri World Imagery)</option>
-          </select>
+    <!-- Modal Formulir Tambah Titik Survei RTH (Supabase / Sesi Lokal) -->
+    <dialog id="modal-add-point" class="atlas-dialog" aria-labelledby="modal-add-title">
+      <form id="form-add-point" class="dialog-form" novalidate>
+        <div class="dialog-header">
+          <div>
+            <span class="drawer-kicker">Input Data Spasial Lapangan</span>
+            <h2 id="modal-add-title" class="dialog-title">Tambah Titik Pohon / Fasilitas RTH</h2>
+          </div>
+          <button
+            type="button"
+            class="icon-toggle-btn"
+            id="btn-close-modal"
+            aria-label="Tutup formulir tambah titik RTH"
+          >
+            Tutup
+          </button>
         </div>
 
-        <!-- Checkbox Layer Utama -->
-        <div class="small fw-bold text-muted mt-2 mb-1">Layer Data:</div>
-        <label class="form-check-label small">
-          <input type="checkbox" class="form-check-input me-1" id="chk-analisis" checked />
-          Zona Analisis RTH (Polygon)
-        </label>
-        <label class="form-check-label small">
-          <input type="checkbox" class="form-check-input me-1" id="chk-pohon" checked />
-          Titik Persebaran Pohon (Point)
-        </label>
-        <label class="form-check-label small">
-          <input type="checkbox" class="form-check-input me-1" id="chk-heatmap" />
-          Heatmap Kepadatan Pohon (Density)
-        </label>
-        <label class="form-check-label small">
-          <input type="checkbox" class="form-check-input me-1" id="chk-pedestrian" checked />
-          Jalur Pedestrian (Polyline)
-        </label>
-        <label class="form-check-label small">
-          <input type="checkbox" class="form-check-input me-1" id="chk-taman" checked />
-          Area Taman (Polygon)
-        </label>
+        <div class="dialog-body">
+          <div class="dialog-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="input-nama-objek">Nama Objek Pohon / Fasilitas</label>
+              <input
+                type="text"
+                id="input-nama-objek"
+                class="field-input"
+                placeholder="Misal: Trembesi Peneduh Jl. Sudirman"
+                required
+              />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-kategori">Kategori Objek</label>
+              <select id="input-kategori" class="field-select">
+                <option value="Pohon Peneduh">Pohon Peneduh</option>
+                <option value="Fasilitas &amp; Vegetasi RTH">Fasilitas &amp; Vegetasi RTH</option>
+              </select>
+            </div>
+          </div>
 
-        <hr class="my-2" />
+          <div class="field-group">
+            <label class="field-label" for="input-jenis">Jenis Vegetasi / Fasilitas</label>
+            <input
+              type="text"
+              id="input-jenis"
+              class="field-input"
+              placeholder="Misal: Pohon Trembesi (Samanea saman)"
+              required
+            />
+          </div>
 
-        <!-- Filter Checkbox Status Analisis -->
-        <div class="small fw-bold text-muted mb-1">Filter Status Analisis:</div>
-        <label class="form-check-label small">
-          <input
-            type="checkbox"
-            class="form-check-input me-1 filter-status"
-            value="Terjangkau RTH"
-            checked
-          />
-          <span class="dot-legend bg-terjangkau"></span> Terjangkau RTH
-        </label>
-        <label class="form-check-label small">
-          <input
-            type="checkbox"
-            class="form-check-input me-1 filter-status"
-            value="Prioritas Penanaman (Blank Spot)"
-            checked
-          />
-          <span class="dot-legend bg-blankspot"></span> Prioritas Penanaman
-        </label>
+          <div class="dialog-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="input-kecamatan">Kecamatan (Otomatis dari Peta)</label>
+              <select id="input-kecamatan" class="field-select" required></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-kelurahan">Kelurahan</label>
+              <input
+                type="text"
+                id="input-kelurahan"
+                class="field-input"
+                placeholder="Misal: Kel. Simp. Empat"
+                required
+              />
+            </div>
+          </div>
 
-        <!-- Filter Listbox Kecamatan -->
-        <div class="mt-2">
-          <label class="form-label small fw-bold mb-1" for="filter-kecamatan">
-            Filter Kecamatan (Listbox):
-          </label>
-          <select id="filter-kecamatan" class="form-select form-select-sm">
-            <option value="ALL">Semua Kecamatan</option>
-          </select>
+          <div class="dialog-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="input-lat">Latitude (LU, rentang 0.35 - 0.72)</label>
+              <input
+                type="number"
+                step="0.000001"
+                id="input-lat"
+                class="field-input"
+                required
+              />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-lon">Longitude (BT, rentang 101.25 - 101.65)</label>
+              <input
+                type="number"
+                step="0.000001"
+                id="input-lon"
+                class="field-input"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="dialog-grid-3">
+            <div class="field-group">
+              <label class="field-label" for="input-kondisi">Kondisi Fisik</label>
+              <select id="input-kondisi" class="field-select">
+                <option value="Baik">Baik</option>
+                <option value="Cukup Terawat">Cukup Terawat</option>
+                <option value="Kurang Terawat">Kurang Terawat</option>
+                <option value="Rusak / Mati">Rusak / Mati</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-vegetasi">Kerindangan Vegetasi</label>
+              <select id="input-vegetasi" class="field-select">
+                <option value="Sangat Rindang">Sangat Rindang</option>
+                <option value="Rindang" selected>Rindang</option>
+                <option value="Sedang">Sedang</option>
+                <option value="Tidak Rindang">Tidak Rindang</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-kenyamanan">Kenyamanan</label>
+              <select id="input-kenyamanan" class="field-select">
+                <option value="Sangat Nyaman">Sangat Nyaman</option>
+                <option value="Nyaman" selected>Nyaman</option>
+                <option value="Cukup">Cukup</option>
+                <option value="Tidak Nyaman">Tidak Nyaman</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="dialog-grid-2">
+            <div class="field-group">
+              <label class="field-label" for="input-kebersihan">Kebersihan</label>
+              <select id="input-kebersihan" class="field-select">
+                <option value="Bersih">Bersih</option>
+                <option value="Cukup Bersih">Cukup Bersih</option>
+                <option value="Kotor">Kotor</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-keamanan">Keamanan</label>
+              <select id="input-keamanan" class="field-select">
+                <option value="Aman">Aman</option>
+                <option value="Cukup Aman">Cukup Aman</option>
+                <option value="Rawan">Rawan</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="score-preview-bar" aria-live="polite">
+            <span>Pratinjau Evaluasi Otomatis:</span>
+            <strong id="form-score-text">Skor 84 / 100</strong>
+            <span id="form-score-badge" class="quality-badge is-baik">Baik</span>
+          </div>
+
+          <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
         </div>
 
-        <!-- Filter Listbox Kondisi Pohon -->
-        <div class="mt-2">
-          <label class="form-label small fw-bold mb-1" for="filter-kondisi">
-            Filter Kondisi Pohon:
-          </label>
-          <select id="filter-kondisi" class="form-select form-select-sm">
-            <option value="ALL">Semua Kondisi</option>
-          </select>
+        <div class="dialog-footer">
+          <button type="button" class="btn-secondary" id="btn-cancel-modal">
+            Batal
+          </button>
+          <button type="submit" class="btn-primary" id="btn-submit-point">
+            Simpan Titik RTH
+          </button>
         </div>
+      </form>
+    </dialog>
 
-        <hr class="my-2" />
-
-        <!-- Hover Info Cepat -->
-        <div class="small fw-bold text-muted">Info Hover:</div>
-        <div id="info" class="small text-dark mt-1">Arahkan kursor ke peta</div>
-      </div>
-
-      <!-- Legenda Peta -->
-      <div class="legend-box">
-        <div class="fw-bold small mb-1">Legenda Visualisasi</div>
-        <div class="small">
-          <span class="dot-legend bg-terjangkau"></span> Terjangkau RTH (Buffer)
-        </div>
-        <div class="small">
-          <span class="dot-legend bg-blankspot"></span> Blank Spot (Prioritas)
-        </div>
-        <div class="small">
-          <span class="dot-legend bg-pohon-baik"></span> Pohon (Rindang/Baik)
-        </div>
-        <div class="small">
-          <span class="dot-legend bg-pohon-mati"></span> Pohon (Tidak Rindang/Kurang)
-        </div>
-      </div>
-    </section>
-
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/js/bootstrap.bundle.min.js"></script>
     <script type="module" src="./main.js"></script>
   </body>
 </html>

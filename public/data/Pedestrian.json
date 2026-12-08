@@ -1,0 +1,273 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 1,
+      "properties": {
+        "Kode": "PED-01",
+        "Name": "Koridor Pedestrian Jl. Kesuma",
+        "Jenis": "Trotoar Permukiman & Niaga Lokal",
+        "Kondisi": "Cukup Terawat",
+        "Kebersihan": "Cukup Bersih",
+        "Keamanan": "Cukup Aman",
+        "Kenyamanan": "Cukup",
+        "Vegetasi": "Sedang",
+        "Panjang_m": 121,
+        "Skor_Kualitas": 65,
+        "Kelas_Kualitas": "Sedang",
+        "Kecamatan": "Kec. Sukajadi",
+        "Kelurahan": "Kel. Jadi Rejo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            101.4464035,
+            0.5094687
+          ],
+          [
+            101.4462137,
+            0.5099179
+          ],
+          [
+            101.4461155,
+            0.5102177
+          ],
+          [
+            101.4460394,
+            0.5104606
+          ],
+          [
+            101.4460252,
+            0.5104877
+          ],
+          [
+            101.4460252,
+            0.5104877
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 2,
+      "properties": {
+        "Kode": "PED-02",
+        "Name": "Koridor Pedestrian Kampus PCR",
+        "Jenis": "Jalur Pejalan Kaki Teduh Kawasan Pendidikan",
+        "Kondisi": "Baik",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Sangat Nyaman",
+        "Vegetasi": "Rindang",
+        "Panjang_m": 140,
+        "Skor_Kualitas": 88,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Rumbai",
+        "Kelurahan": "Kel. Umban Sari"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            101.4256576,
+            0.5690954
+          ],
+          [
+            101.4257769,
+            0.5691018
+          ],
+          [
+            101.4262629,
+            0.5690954
+          ],
+          [
+            101.4264391,
+            0.5690949
+          ],
+          [
+            101.4269166,
+            0.5691059
+          ],
+          [
+            101.4269166,
+            0.5691059
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3,
+      "properties": {
+        "Kode": "PED-03",
+        "Name": "Koridor Pedestrian Jl. Jend. Ahmad Yani",
+        "Jenis": "Trotoar Protokol Pusat Kota",
+        "Kondisi": "Baik",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Rindang",
+        "Panjang_m": 337,
+        "Skor_Kualitas": 85,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Pekanbaru",
+        "Kelurahan": "Kel. Tanah datar"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            101.4437877,
+            0.5199026
+          ],
+          [
+            101.4433793,
+            0.5205142
+          ],
+          [
+            101.4430996,
+            0.5209476
+          ],
+          [
+            101.4429257,
+            0.5211979
+          ],
+          [
+            101.4442526,
+            0.5218472
+          ],
+          [
+            101.4442526,
+            0.5218472
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4,
+      "properties": {
+        "Kode": "PED-04",
+        "Name": "Koridor Pedestrian Jl. Sultan Hasanuddin",
+        "Jenis": "Jalur Tepian Jalan Kolektor",
+        "Kondisi": "Kurang Terawat",
+        "Kebersihan": "Cukup Bersih",
+        "Keamanan": "Rawan",
+        "Kenyamanan": "Tidak Nyaman",
+        "Vegetasi": "Tidak Rindang",
+        "Panjang_m": 167,
+        "Skor_Kualitas": 40,
+        "Kelas_Kualitas": "Buruk",
+        "Kecamatan": "Kec. Lima Puluh",
+        "Kelurahan": "Kel. Rintis"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            101.449189,
+            0.533344
+          ],
+          [
+            101.4476893,
+            0.5334141
+          ],
+          [
+            101.4476893,
+            0.5334141
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5,
+      "properties": {
+        "Kode": "PED-05",
+        "Name": "Koridor Pedestrian Jl. Taskurun",
+        "Jenis": "Trotoar Penghubung Kawasan Niaga",
+        "Kondisi": "Cukup Terawat",
+        "Kebersihan": "Cukup Bersih",
+        "Keamanan": "Cukup Aman",
+        "Kenyamanan": "Cukup",
+        "Vegetasi": "Sedang",
+        "Panjang_m": 104,
+        "Skor_Kualitas": 65,
+        "Kelas_Kualitas": "Sedang",
+        "Kecamatan": "Kec. Marpoyan Damai",
+        "Kelurahan": "Kel. Wojorejo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            101.44516,
+            0.5088481
+          ],
+          [
+            101.4452399,
+            0.5086035
+          ],
+          [
+            101.4453614,
+            0.5082749
+          ],
+          [
+            101.4454627,
+            0.5079605
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6,
+      "properties": {
+        "Kode": "PED-06",
+        "Name": "Koridor Pedestrian Jl. Letkol Hasan Basri",
+        "Jenis": "Trotoar Kawasan Perkantoran & Jasa",
+        "Kondisi": "Cukup Terawat",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Sedang",
+        "Panjang_m": 274,
+        "Skor_Kualitas": 76,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Sail",
+        "Kelurahan": "Kel. Cinta Raja"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            101.4508158,
+            0.5072395
+          ],
+          [
+            101.4517676,
+            0.5075962
+          ],
+          [
+            101.4522106,
+            0.5077451
+          ],
+          [
+            101.4524244,
+            0.5078423
+          ],
+          [
+            101.4521714,
+            0.5085454
+          ],
+          [
+            101.4521714,
+            0.5085454
+          ]
+        ]
+      }
+    }
+  ]
+}

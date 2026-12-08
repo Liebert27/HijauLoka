@@ -1,0 +1,445 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 1,
+      "properties": {
+        "Kode": "TMN-01",
+        "Name": "Taman Kaca Mayang",
+        "Jenis": "Taman Kota Publik Aktif",
+        "Kondisi": "Baik",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Sangat Nyaman",
+        "Vegetasi": "Rindang",
+        "Fasilitas": "Jalur jogging, bangku taman, lampu malam, area bermain, pos jaga",
+        "Luas_m2": 12365,
+        "Luas_Ha": 1.24,
+        "Skor_Kualitas": 88,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Pekanbaru",
+        "Kelurahan": "Kel. Simp. Empat"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              101.4484894,
+              0.5141424
+            ],
+            [
+              101.4476123,
+              0.5141347
+            ],
+            [
+              101.4479108,
+              0.5134274
+            ],
+            [
+              101.448181,
+              0.5130289
+            ],
+            [
+              101.4482514,
+              0.5128344
+            ],
+            [
+              101.4490883,
+              0.513225
+            ],
+            [
+              101.4487667,
+              0.5134938
+            ],
+            [
+              101.4485699,
+              0.5137656
+            ],
+            [
+              101.4484908,
+              0.5141357
+            ],
+            [
+              101.4484908,
+              0.5141357
+            ],
+            [
+              101.4484894,
+              0.5141424
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 2,
+      "properties": {
+        "Kode": "TMN-02",
+        "Name": "Taman Kota Pekanbaru",
+        "Jenis": "Taman Hutan Kota & Rekreasi Publik",
+        "Kondisi": "Baik",
+        "Kebersihan": "Cukup Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Sangat Rindang",
+        "Fasilitas": "Jalur teduh kanopi tinggi, bangku istirahat, tempat sampah pilah",
+        "Luas_m2": 11345,
+        "Luas_Ha": 1.13,
+        "Skor_Kualitas": 85,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Senapelan",
+        "Kelurahan": "Kel. Kampung dalam"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              101.4430076,
+              0.5359144
+            ],
+            [
+              101.443001,
+              0.5359195
+            ],
+            [
+              101.443001,
+              0.5359195
+            ],
+            [
+              101.4426447,
+              0.5359363
+            ],
+            [
+              101.4425108,
+              0.5359239
+            ],
+            [
+              101.4423765,
+              0.5358533
+            ],
+            [
+              101.442266,
+              0.5357417
+            ],
+            [
+              101.4420045,
+              0.5353826
+            ],
+            [
+              101.4419265,
+              0.5353282
+            ],
+            [
+              101.4417192,
+              0.5353112
+            ],
+            [
+              101.4417326,
+              0.5351245
+            ],
+            [
+              101.4421443,
+              0.5351063
+            ],
+            [
+              101.4421319,
+              0.5349686
+            ],
+            [
+              101.4422115,
+              0.5348689
+            ],
+            [
+              101.4426182,
+              0.5348143
+            ],
+            [
+              101.4426244,
+              0.5349333
+            ],
+            [
+              101.442932,
+              0.5349452
+            ],
+            [
+              101.4430076,
+              0.5359144
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3,
+      "properties": {
+        "Kode": "TMN-03",
+        "Name": "Taman PBA",
+        "Jenis": "Taman Lingkungan Permukiman",
+        "Kondisi": "Cukup Terawat",
+        "Kebersihan": "Cukup Bersih",
+        "Keamanan": "Cukup Aman",
+        "Kenyamanan": "Cukup",
+        "Vegetasi": "Sedang",
+        "Fasilitas": "Ruang terbuka rumput, pohon tepi, bangku sederhana",
+        "Luas_m2": 683,
+        "Luas_Ha": 0.07,
+        "Skor_Kualitas": 65,
+        "Kelas_Kualitas": "Sedang",
+        "Kecamatan": "Kec. Tenayan Raya",
+        "Kelurahan": "Kel. Kulim"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              101.5072696,
+              0.4729964
+            ],
+            [
+              101.507273,
+              0.473004
+            ],
+            [
+              101.507273,
+              0.473004
+            ],
+            [
+              101.5073927,
+              0.4728331
+            ],
+            [
+              101.5075903,
+              0.473012
+            ],
+            [
+              101.5074429,
+              0.4731849
+            ],
+            [
+              101.5072696,
+              0.4729964
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4,
+      "properties": {
+        "Kode": "TMN-04",
+        "Name": "Taman Unilak",
+        "Jenis": "RTH Ekologi & Danau Kampus",
+        "Kondisi": "Baik",
+        "Kebersihan": "Bersih",
+        "Keamanan": "Aman",
+        "Kenyamanan": "Sangat Nyaman",
+        "Vegetasi": "Sangat Rindang",
+        "Fasilitas": "Gazebo tepi air, jalur pejalan kaki teduh, papan edukasi vegetasi",
+        "Luas_m2": 12535,
+        "Luas_Ha": 1.25,
+        "Skor_Kualitas": 91,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Rumbai",
+        "Kelurahan": "Kel. Umban Sari"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              101.4268969,
+              0.5770058
+            ],
+            [
+              101.4269131,
+              0.5769112
+            ],
+            [
+              101.4269752,
+              0.5767305
+            ],
+            [
+              101.4271296,
+              0.5764854
+            ],
+            [
+              101.4271907,
+              0.576394
+            ],
+            [
+              101.4272751,
+              0.5762873
+            ],
+            [
+              101.4273144,
+              0.5762856
+            ],
+            [
+              101.4273949,
+              0.5763302
+            ],
+            [
+              101.4275288,
+              0.5764511
+            ],
+            [
+              101.4280601,
+              0.5768461
+            ],
+            [
+              101.4280819,
+              0.5768681
+            ],
+            [
+              101.4281007,
+              0.5769414
+            ],
+            [
+              101.4280983,
+              0.5772868
+            ],
+            [
+              101.4281506,
+              0.5774298
+            ],
+            [
+              101.4281345,
+              0.5774896
+            ],
+            [
+              101.4280356,
+              0.5775597
+            ],
+            [
+              101.4279231,
+              0.5775771
+            ],
+            [
+              101.4273484,
+              0.5774239
+            ],
+            [
+              101.427155,
+              0.5772876
+            ],
+            [
+              101.4270231,
+              0.5771092
+            ],
+            [
+              101.4268978,
+              0.5770075
+            ],
+            [
+              101.4268978,
+              0.5770075
+            ],
+            [
+              101.4268969,
+              0.5770058
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5,
+      "properties": {
+        "Kode": "TMN-05",
+        "Name": "Taman Unri",
+        "Jenis": "Arboretum & RTH Kampus",
+        "Kondisi": "Cukup Terawat",
+        "Kebersihan": "Cukup Bersih",
+        "Keamanan": "Cukup Aman",
+        "Kenyamanan": "Nyaman",
+        "Vegetasi": "Sangat Rindang",
+        "Fasilitas": "Tegakan pohon rapat, jalur setapak, pencahayaan malam terbatas",
+        "Luas_m2": 21983,
+        "Luas_Ha": 2.2,
+        "Skor_Kualitas": 76,
+        "Kelas_Kualitas": "Baik",
+        "Kecamatan": "Kec. Tampan",
+        "Kelurahan": "Kel. Simpang Baru"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              101.3814733,
+              0.4770627
+            ],
+            [
+              101.3814483,
+              0.4764357
+            ],
+            [
+              101.3814477,
+              0.4761478
+            ],
+            [
+              101.3814708,
+              0.4758952
+            ],
+            [
+              101.3816436,
+              0.4755915
+            ],
+            [
+              101.3818782,
+              0.4753415
+            ],
+            [
+              101.3832923,
+              0.4762
+            ],
+            [
+              101.383321,
+              0.4762652
+            ],
+            [
+              101.3832723,
+              0.476378
+            ],
+            [
+              101.3829401,
+              0.4764641
+            ],
+            [
+              101.3826542,
+              0.4765617
+            ],
+            [
+              101.3820836,
+              0.4768116
+            ],
+            [
+              101.3819718,
+              0.4768828
+            ],
+            [
+              101.3814771,
+              0.4770582
+            ],
+            [
+              101.3815554,
+              0.476837
+            ],
+            [
+              101.3814733,
+              0.4770627
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
